@@ -45,67 +45,82 @@ select, button {
 </div>
 
 <script>
-// DICIONÁRIO OFICIAL: nome → bicho
-const nomesParaBichos = {
-    "Caio": "Anta",
-    "Lorraine": "Tilápia",
-    "Iza": "Rola",
-    "Dione": "Piranha",
-    "Gabi": "Jumento",
-    "Richard": "Lacraia",
-    "Letícia": "Veado",
-    "Ítalo": "Muriçoca",
-    "Emille": "Periquito"
+// CHAVES SEM ACENTO (seguro) → texto com acento (visível)
+const nomes = {
+    "caio": "Caio",
+    "lorraine": "Lorraine",
+    "iza": "Iza",
+    "dione": "Dione",
+    "gabi": "Gabi",
+    "richard": "Richard",
+    "leticia": "Letícia",
+    "italo": "Ítalo",
+    "emille": "Emille"
 };
 
-// Preencher select com os nomes
+// bicho correspondente
+const bichos = {
+    "caio": "Lacraia",
+    "dione": "Periquito",
+    "emille": "Jumento",
+    "italo": "Tilápia",
+    "iza": "Anta",
+    "gabi": "Rola",
+    "leticia": "Veado",
+    "lorraine": "Muriçoca",
+    "richard": "Piranha"
+};
+
+
+
+// preencher select
 const select = document.getElementById("nomeSelect");
 
-Object.keys(nomesParaBichos).forEach(nome => {
+Object.keys(nomes).forEach(id => {
     const op = document.createElement("option");
-    op.value = nome;
-    op.textContent = nome;
+    op.value = id;
+    op.textContent = nomes[id];
     select.appendChild(op);
 });
 
-// Checar e mostrar resultado salvo
+// mostrar resultado salvo
 function mostrarResultadoSalvo() {
-    const nomeTravado = localStorage.getItem("nome_escolhido");
-    const bichoTravado = localStorage.getItem("bicho_escolhido");
+    const nome = localStorage.getItem("nome_escolhido");
+    const bicho = localStorage.getItem("bicho_escolhido");
 
-    if (nomeTravado && bichoTravado) {
-        select.innerHTML = `<option value="${nomeTravado}">${nomeTravado}</option>`;
+    if (nome && bicho) {
+        select.innerHTML = `<option value="${nome}">${nomes[nome]}</option>`;
         select.disabled = true;
-        document.getElementById("resultado").textContent =
-            `Seu bicho é: ${bichoTravado}`;
+        document.getElementById("resultado").textContent = `Seu bicho é: ${bicho}`;
     }
 }
 mostrarResultadoSalvo();
 
-// Gerar bicho ao clicar no botão
 function gerarBicho() {
-    const nome = select.value;
+    const id = select.value;
     const resultado = document.getElementById("resultado");
 
-    if (!nome) {
+    if (!id) {
         resultado.textContent = "Selecione seu nome!";
         return;
     }
 
-    const nomeTravado = localStorage.getItem("nome_escolhido");
-    const bichoTravado = localStorage.getItem("bicho_escolhido");
+    // já existe salvo
+    const nomeSalvo = localStorage.getItem("nome_escolhido");
+    const bichoSalvo = localStorage.getItem("bicho_escolhido");
 
-    if (nomeTravado && bichoTravado) {
-        resultado.textContent = `Seu bicho é: ${bichoTravado}`;
+    if (nomeSalvo && bichoSalvo) {
+        resultado.textContent = `Seu bicho é: ${bichoSalvo}`;
         return;
     }
 
-    const bicho = nomesParaBichos[nome];
+    // obter bicho
+    const bicho = bichos[id];
 
-    localStorage.setItem("nome_escolhido", nome);
+    localStorage.setItem("nome_escolhido", id);
     localStorage.setItem("bicho_escolhido", bicho);
 
-    select.innerHTML = `<option value="${nome}">${nome}</option>`;
+    select.innerHTML = `<option value="${id}">${nomes[id]}</option>`;
     select.disabled = true;
 
     resultado.textContent = `Seu bicho é: ${bicho}`;
