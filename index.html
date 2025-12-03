@@ -45,41 +45,36 @@ select, button {
 </div>
 
 <script>
-// Objeto com IDs internas (sem acento) → bicho
+// DICIONÁRIO OFICIAL: nome → bicho
 const nomesParaBichos = {
-    
+    "Caio": "Anta",
+    "Lorraine": "Tilápia",
+    "Iza": "Rola",
+    "Dione": "Piranha",
+    "Gabi": "Jumento",
+    "Richard": "Lacraia",
+    "Letícia": "Veado",
+    "Ítalo": "Muriçoca",
+    "Emille": "Periquito"
 };
 
-// Map para mostrar nomes com acento no select
-const nomesComAcento = {
-    "Caio": "Lacraia",
-"Dione": "Rola",
-"Emille": "Tilápia",
-"Ítalo": "Veado",
-"Iza": "Periquito",
-"Gabi": "Muriçoca",
-"Letícia": "Anta",
-"Lorraine": "Jumento",
-"Richard": "Piranha"
-
-};
-
-// Preencher select
+// Preencher select com os nomes
 const select = document.getElementById("nomeSelect");
-Object.keys(nomesParaBichos).forEach(id => {
+
+Object.keys(nomesParaBichos).forEach(nome => {
     const op = document.createElement("option");
-    op.value = id; // ID sem acento
-    op.textContent = nomesComAcento[id]; // Texto com acento
+    op.value = nome;
+    op.textContent = nome;
     select.appendChild(op);
 });
 
-// Mostrar resultado se já existe
+// Checar e mostrar resultado salvo
 function mostrarResultadoSalvo() {
     const nomeTravado = localStorage.getItem("nome_escolhido");
     const bichoTravado = localStorage.getItem("bicho_escolhido");
 
     if (nomeTravado && bichoTravado) {
-        select.innerHTML = `<option value="${nomeTravado}">${nomesComAcento[nomeTravado]}</option>`;
+        select.innerHTML = `<option value="${nomeTravado}">${nomeTravado}</option>`;
         select.disabled = true;
         document.getElementById("resultado").textContent =
             `Seu bicho é: ${bichoTravado}`;
@@ -87,12 +82,12 @@ function mostrarResultadoSalvo() {
 }
 mostrarResultadoSalvo();
 
-// Função gerar bicho
+// Gerar bicho ao clicar no botão
 function gerarBicho() {
-    const id = select.value;
+    const nome = select.value;
     const resultado = document.getElementById("resultado");
 
-    if (!id) {
+    if (!nome) {
         resultado.textContent = "Selecione seu nome!";
         return;
     }
@@ -105,12 +100,12 @@ function gerarBicho() {
         return;
     }
 
-    const bicho = nomesParaBichos[id];
+    const bicho = nomesParaBichos[nome];
 
-    localStorage.setItem("nome_escolhido", id);
+    localStorage.setItem("nome_escolhido", nome);
     localStorage.setItem("bicho_escolhido", bicho);
 
-    select.innerHTML = `<option value="${id}">${nomesComAcento[id]}</option>`;
+    select.innerHTML = `<option value="${nome}">${nome}</option>`;
     select.disabled = true;
 
     resultado.textContent = `Seu bicho é: ${bicho}`;
